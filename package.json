@@ -1,0 +1,13 @@
+{
+  "name": "llm-chat-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simple conversational UI backed by the Anthropic Claude API",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node server.js"
+  }
+}
