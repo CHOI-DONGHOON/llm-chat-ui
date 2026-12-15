@@ -6,7 +6,7 @@ Anthropic Claude API를 사용하는 간단한 대화형(채팅) 웹 UI입니다
 
 - `index.html` — 정적 프론트엔드 (순수 HTML/CSS/JS, 빌드 과정 없음)
 - `api/chat.js` — 서버리스 함수. 브라우저 요청을 받아 Anthropic API를 호출하고 결과만 돌려줍니다.
-- `server.js` — 로컬 개발용 간단 서버 (Vercel CLI 없이 `node server.js`로 바로 실행)
+- `scripts/dev-server.js` — 로컬 개발용 간단 서버 (Vercel CLI 없이 `npm run dev`로 바로 실행). 루트가 아닌 `scripts/`에 둔 이유는 루트의 `server.js`를 Vercel이 "커스텀 Node 서버"로 오인해 정적 파일(`index.html`) 배포를 건너뛰는 문제가 있었기 때문입니다.
 
 ## 로컬에서 실행하기
 

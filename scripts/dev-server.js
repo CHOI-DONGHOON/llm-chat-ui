@@ -1,18 +1,24 @@
 // Minimal local dev server (no Vercel CLI required).
 // Serves index.html and proxies POST /api/chat to the same handler used in production.
-// Usage: node server.js   (reads ANTHROPIC_API_KEY from the environment)
+// Usage: node scripts/dev-server.js   (reads ANTHROPIC_API_KEY from the environment)
+//
+// Kept out of the project root on purpose: Vercel's zero-config detection
+// treats a root-level server.js as "this is a custom Node server" and skips
+// the normal static-file + /api serverless-function deployment, which broke
+// production. Living under scripts/ keeps it out of that detection.
 
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import chatHandler from "./api/chat.js";
+import chatHandler from "../api/chat.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const projectRoot = path.join(__dirname, "..");
 const PORT = process.env.PORT || 3000;
 
 // Load .env manually (no extra dependency).
-const envPath = path.join(__dirname, ".env");
+const envPath = path.join(projectRoot, ".env");
 if (fs.existsSync(envPath)) {
   for (const line of fs.readFileSync(envPath, "utf8").split("\n")) {
     const trimmed = line.trim();
@@ -26,7 +32,7 @@ if (fs.existsSync(envPath)) {
 }
 
 function serveStatic(req, res) {
-  const filePath = path.join(__dirname, req.url === "/" ? "index.html" : req.url);
+  const filePath = path.join(projectRoot, req.url === "/" ? "index.html" : req.url);
   fs.readFile(filePath, (err, data) => {
     if (err) {
       res.writeHead(404);

@@ -8,6 +8,6 @@
     "node": ">=18"
   },
   "scripts": {
-    "dev": "node server.js"
+    "dev": "node scripts/dev-server.js"
   }
 }
